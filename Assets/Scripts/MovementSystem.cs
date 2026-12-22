@@ -11,12 +11,14 @@ public class MovementSystem : MonoBehaviour
     public int walkingSpeed = 2;
     public int sprintingSpeed = 6;
     public int jumpHeight = 2;
-    public float stamina = 100f;
+    public float stamina = 20f;
     public float mouseSensitivity = 100f;
+    private bool isExhausted = false;
+    private float recoveryTime = 10f;
     private Rigidbody rb;
     private int currentSpeed;
     [Header("MOVEMENT CHECKS")]
-    public Boolean isGrounded = true;
+    public bool isGrounded = true;
     [Header("CAMERA")]
     public Transform cameraTransform;
 
@@ -60,11 +62,29 @@ public class MovementSystem : MonoBehaviour
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
 
-        if (Input.GetKey(KeyCode.LeftShift)) // Sprint
+        if (Input.GetKey(KeyCode.LeftShift) && stamina > 0f && isExhausted == false) // Sprint
         {
             currentSpeed = sprintingSpeed;
             stamina -= Time.deltaTime * 10f;
             Debug.Log("Stamina: " + stamina);
+        }
+        else
+        {
+            stamina += Time.deltaTime * recoveryTime;
+            Debug.Log("Stamina: " + stamina);
+            if(stamina > 20f)
+            {
+                stamina = 20f;
+            }
+        }
+        if(stamina > recoveryTime)
+        {
+
+            isExhausted = false;
+        }
+        else if (stamina <= 0f)
+        {
+            isExhausted = true;
         }
 
         if (Input.GetKey(KeyCode.W)) // Move Forward
