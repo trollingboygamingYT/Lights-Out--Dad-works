@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Lights-Out--Dad-works.slnx"
+    "dotnet.defaultSolution": "Lights Out, Dad.slnx"
 }
